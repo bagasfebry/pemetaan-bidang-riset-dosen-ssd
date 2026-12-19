@@ -1,8 +1,13 @@
-# ==============================================================================
+install.packages(c("ggplot2", "scales"))
+
+library(ggplot2)
+library(scales)
+
+
 # Analisis Karakteristik Bidang Publikasi Dosen Statistika & Sains Data IPB
 # Menurut Publikasi di Google Scholar
-# ==============================================================================
 
+setwd("D:\\00. S2 SSD IPB\\Bahan Ajar\\SEM 1\\Pemrograman Statistika\\UAS")
 # 1. Baca & Siapkan Data
 df_raw_bidang <- read.csv("publikasi_scholar_dosen_ssmi_unik.csv") %>%
   mutate(
@@ -53,9 +58,9 @@ ringkasan_bidang_dosen <- df_metode_bidang %>%
   ) %>%
   mutate(persen_pub = total_pub / nrow(df_raw_bidang) * 100)
 
-# ==============================================================================
+
 # GRAFIK 1: Bidang Publikasi Paling Banyak Diteliti (Volume & Persentase)
-# ==============================================================================
+
 p_bidang_pub <- ringkasan_bidang %>%
   ggplot(aes(x = total_pub, y = reorder(bidang_metode, total_pub))) +
   geom_col(fill = "#2b8cbe", width = 0.75) +
@@ -73,9 +78,8 @@ p_bidang_pub <- ringkasan_bidang %>%
 print(p_bidang_pub)
 ggsave("img\\bidang_1_paling_banyak_diteliti.png", p_bidang_pub, width = 11, height = 8.5, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 2: Tren Perkembangan Top 12 Bidang Metodologi per Tahun (2010–2025)
-# ==============================================================================
 # Insight: Melihat pergeseran tren dari metode klasik ke metode modern
 
 top12_metode <- df_metode_bidang %>%
@@ -106,10 +110,10 @@ p_tren <- df_metode_bidang %>%
 print(p_tren)
 ggsave("img\\bidang_2_tren_metodologi.png", p_tren, width = 12, height = 8, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 3: Pergeseran Tren — Bidang Populer (2020–2025 vs. 2014–2019)
 # Insight: Mengukur pertumbuhan publikasi tiap bidang dalam 2 periode 6 tahunan
-# ==============================================================================
+
 df_tumbuh <- df_metode_bidang %>%
   filter(tahun_clean >= 2014, tahun_clean <= 2025) %>%
   mutate(periode = if_else(tahun_clean <= 2019, "p_lama", "p_baru")) %>%
@@ -145,9 +149,9 @@ p_tumbuh <- df_tumbuh %>%
 print(p_tumbuh)
 ggsave("img\\bidang_3_popularitas.png", p_tumbuh, width = 11.5, height = 8, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 4: Cakupan Bidang — Berapa Banyak Dosen yang Menekuni Tiap Bidang?
-# ==============================================================================
+
 p_bidang_dosen <- ringkasan_bidang_dosen %>%
   ggplot(aes(x = jml_dosen, y = reorder(bidang_metode, jml_dosen), color = total_pub)) +
   geom_segment(aes(x = 0, xend = jml_dosen,
@@ -170,10 +174,10 @@ p_bidang_dosen <- ringkasan_bidang_dosen %>%
 print(p_bidang_dosen)
 ggsave("img\\bidang_4_cakupan_dosen.png", p_bidang_dosen, width = 11, height = 8.5, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 5: Proporsi Bidang Berdiri Sendiri (Tunggal) vs. Kombinasi Multi-Metode
 # Insight: Membedakan metode inti vs. metode yang sering jadi pendukung/gabungan
-# ==============================================================================
+
 df_kombinasi <- df_metode_bidang %>%
   mutate(
     tipe_metode = if_else(jumlah_bidang == 1, "Metode Tunggal (1 Bidang)", "Kombinasi (>= 2 Bidang)")
@@ -215,7 +219,7 @@ p_kombinasi <- df_kombinasi %>%
 print(p_kombinasi)
 ggsave("img\\bidang_5_tunggal_vs_kombinasi.png", p_kombinasi, width = 11, height = 8, dpi = 300)
 
-# GRAFIK 5: Matriks Co-occurrence (Kombinasi Antar-Metode dalam 1 Publikasi)
+# GRAFIK 6: Matriks Co-occurrence (Kombinasi Antar-Metode dalam 1 Publikasi)
 # Insight: Mengetahui pasangan metode yang paling sering digabungkan
 
 top12_metode <- df_metode_bidang %>%
@@ -254,10 +258,9 @@ p_cooc <- df_pairs %>%
 print(p_cooc)
 ggsave("img\\bidang_6_cooccurrence_metode.png", p_cooc, width = 10, height = 8.5, dpi = 300)
 
-# ==============================================================================
-# GRAFIK 6: Fungsi Dinamis — Daftar Dosen yang Menekuni Suatu Bidang Tertentu
-# (Anda tinggal mengganti nama bidang sesuai kebutuhan)
-# ==============================================================================
+
+# GRAFIK 7: Daftar Dosen yang Menekuni Suatu Bidang Tertentu
+
 plot_dosen_per_bidang <- function(nama_bidang) {
   df_sub <- df_long_bidang %>%
     filter(bidang_metode == nama_bidang) %>%
@@ -315,6 +318,3 @@ for(i in 1:nrow(metode)) {
   p_bidang <- plot_dosen_per_bidang(metode$metod[i])
   ggsave(paste0("img\\bidang_7_penekun_",metode$no[i],".png"), p_bidang, width = 10, height = 7, dpi = 300)  
 }
-
-
-

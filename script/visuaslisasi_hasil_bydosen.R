@@ -1,10 +1,12 @@
+install.packages(c("ggplot2", "scales"))
+
 library(ggplot2)
 library(scales)
 
-# ==============================================================================
+
 # Analisis Karakteristik Dosen Statistika & Sains Data IPB
 # Menurut Publikasi di Google Scholar
-# ==============================================================================
+
 
 setwd("D:\\00. S2 SSD IPB\\Bahan Ajar\\SEM 1\\Pemrograman Statistika\\UAS")
 # Baca & Bersihkan Data
@@ -49,9 +51,9 @@ ringkasan_dosen <- df_raw %>%
     .groups       = "drop"
   )
 
-# ==============================================================================
+
 # GRAFIK 1: Dosen dengan Publikasi Terbanyak (Horizontal Bar Chart)
-# ==============================================================================
+
 p_pub <- ringkasan_dosen %>%
   ggplot(aes(x = total_pub, y = reorder(nama_dosen, total_pub))) +
   geom_col(fill = "#2b8cbe", width = 0.75) +
@@ -68,9 +70,9 @@ p_pub <- ringkasan_dosen %>%
 print(p_pub)
 ggsave("img\\dosen_1_total_publikasi.png", p_pub, width = 10, height = 8, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 2: Dosen dengan Sitasi Terbanyak & Estimasi h-index (Lollipop Chart)
-# ==============================================================================
+
 p_sitasi <- ringkasan_dosen %>%
   ggplot(aes(x = total_sitasi, y = reorder(nama_dosen, total_sitasi), color = h_index)) +
   geom_segment(aes(x = 0, xend = total_sitasi,
@@ -93,9 +95,9 @@ p_sitasi <- ringkasan_dosen %>%
 print(p_sitasi)
 ggsave("img\\dosen_2_total_sitasi_hindex.png", p_sitasi, width = 11, height = 8, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 3: Produktivitas (Publikasi) vs. Dampak (Sitasi) per Dosen
-# ==============================================================================
+
 p_prod_dampak <- ringkasan_dosen %>%
   ggplot(aes(x = total_pub, y = total_sitasi, size = rata_sitasi)) +
   geom_vline(xintercept = median(ringkasan_dosen$total_pub),
@@ -118,10 +120,10 @@ p_prod_dampak <- ringkasan_dosen %>%
 print(p_prod_dampak)
 ggsave("img\\dosen_3_produktivitas_vs_sitasi.png", p_prod_dampak, width = 11, height = 7.5, dpi = 300)
 
-# ==============================================================================
+
 # GRAFIK 4: Top 3 Bidang Metodologi yang Ditekuni Masing-Masing Dosen (Persentase)
 # (Membentuk "Kartu Kepakaran" untuk seluruh 30 dosen)
-# ==============================================================================
+
 top3_per_dosen <- df_long %>%
   filter(bidang_metode != "Lainnya / Umum") %>%
   count(nama_dosen, bidang_metode, name = "n_pub") %>%

@@ -429,17 +429,6 @@ write.csv(
 )
 
 
-#karena keblock, jadi import
+#jika ip terblock, alternatif import dari data hasil scraping sebelumnya
 semua_publikasi<-read.csv("C:\\Users\\Vivobook\\Downloads\\semua_publikasi_dosen_stat_ipb.csv")
-tes <- semua_publikasi |>
-  petakan_metode_statistik(buat_kolom_biner = TRUE)
-semua_publikasi <- semua_publikasi %>%
-  mutate(
-    sitasi = as.integer(sitasi),
-    tahun  = as.integer(tahun)
-  )
-write.csv(
-  tes,
-  "D:\\00. S2 SSD IPB\\Bahan Ajar\\SEM 1\\Pemrograman Statistika\\UAS\\publikasi_scholar_dosen_ssmi.csv",
-  row.names = FALSE
-)
+unik_publikasi<-read.csv("C:\\Users\\Vivobook\\Downloads\\semua_publikasi_dosen_stat_ipb_unik.csv")
