@@ -1,108 +1,95 @@
 # Ekstraksi dan Pemetaan Bidang Metodologi Riset Dosen Statistika dan Sains Data IPB University
 
-Repositori ini berisi implementasi *mini project* mata kuliah **Pemrograman Statistika (STA2561)** — Program Studi Magister Statistika dan Sains Data, Sekolah Pascasarjana, **IPB University** (2026). Proyek ini mengotomatisasi pengumpulan metadata publikasi Google Scholar milik **30 dosen** Departemen Statistika dan Sains Data IPB University, melakukan deduplikasi dua tahap, memetakan bidang metodologi riset secara *multi-label* berbasis *rule-based text mining* (regex berbantuan AI), serta menyajikan analisis bibliometrik dan visualisasi menggunakan **R** (`ggplot2`).
+Repository ini berisi implementasi Mini Project mata kuliah **Pemrograman Statistika (STA2561)** — Program Studi Magister Statistika dan Sains Data, **IPB University** (2026). Proyek ini mengotomatisasi pengumpulan profil dan metadata publikasi Google Scholar dosen, melakukan deduplikasi dua tahap, memetakan judul publikasi ke bidang metodologi riset secara multi-label (berbantuan AI & regex), serta menyajikan visualisasi berbasis `ggplot2`.
 
-- **Repository URL:** [https://github.com/bagasfebry/pemetaan-bidang-riset-dosen-ssd](https://github.com/bagasfebry/pemetaan-bidang-riset-dosen-ssd)
-- **Tim Penyusun:**
-  - Bagas Febry Gunawan (`X1005261001`)
-  - Cindy Mayesra Azahra (`M0501261062`)
-  - Salvador Sarmento (`M0501261801`)
+* **Repository:** https://github.com/bagasfebry/pemetaan-bidang-riset-dosen-ssd
+* **Sumber Direktori:** `https://stat.ipb.ac.id/faculty-member/` (30 dosen)
 
----
+## 👥 Tim Penyusun
 
-## Ringkasan Proyek & Latar Belakang
+* **Bagas Febry Gunawan** — X1005261001
+* **Cindy Mayesra Azahra** — M0501261062
+* **Salvador Sarmento** — M0501261801
 
-Informasi kepakaran metodologis dosen umumnya tersebar di profil Google Scholar, prosiding, artikel, dan repositori buku sehingga menyulitkan:
-1. **Pemetaan kepakaran terintegrasi** (pencarian pembimbing, mitra kolaborasi, atau daftar pakar metode tertentu).
-2. **Pemantauan tren & regenerasi kepakaran** (menyeimbangkan volume publikasi, dampak sitasi, dan risiko ketergantungan pada segelintir dosen).
-3. **Klasifikasi skala besar** yang tidak efisien jika dilakukan secara manual.
+## 🎯 Ringkasan Masalah & Tujuan
 
-### Dua Basis Dataset
-- **Dataset per Dosen (mentah/terakumulasi):** `4.763` baris dari `30` dosen (`25.480` total sitasi terakumulasi) — digunakan untuk metrik kinerja individu (publikasi, sitasi, estimasi *h-index*).
-- **Dataset Publikasi Unik (terdeduplikasi):** `3.071` publikasi unik (`18.332` sitasi unik) setelah memangkas `1.692` duplikasi (`35,52%`) akibat kolaborasi internal maupun variasi lintas bahasa — digunakan untuk pemetaan bidang dan analisis tren agar bebas *double counting*.
+Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, prosiding, dan repositori buku. Proyek ini bertujuan untuk:
 
----
+1. Mengumpulkan metadata publikasi 30 dosen secara otomatis (web crawling + headless browser scraping) dengan fallback URL manual.
+2. Membersihkan anomali, menangani missing values, dan melakukan deduplikasi dua tahap (`judul_key` & `meta_key`) untuk menghasilkan dataset per dosen (4.763 baris) dan publikasi unik (3.071 baris).
+3. Melakukan ekstraksi multi-label berbasis regex (`stringr::str_detect()`) dengan kamus kata kunci berbantuan AI.
+4. Menyajikan analisis bibliometrik (termasuk estimasi h-index) dan visualisasi kepakaran dosen serta tren bidang.
 
-## Arsitektur & Alur Kerja (5 Tahap)
-
-![Alur Kerja Pemetaan Metodologi Riset Dosen](img/alur_kerja_pemetaan.png)
-
-1. **Crawling Direktori (`rvest`, `xml2`):** Mengambil daftar dosen dari `https://stat.ipb.ac.id/faculty-member/`, menormalisasi URL Google Scholar, serta melengkapi 10 URL manual melalui `dplyr::rows_patch()` ke `url_dosen.csv`.
-2. **Scraping Dinamis Google Scholar (`chromote`):** Menjalankan sesi *headless Chromium*, mengklik `#gsc_bpf_more` secara berulang hingga *disabled* (`delay_click = 3`, jeda `Sys.sleep(5)` antar-dosen), sanitasi UTF-8 (`iconv()`), dan menyediakan jalur impor cadangan (`semua_publikasi_dosen_stat_ipb.csv`).
-3. **Deduplikasi Dua Tahap (`hapus_duplikasi()`):**
-   - Tahap 1: `judul_key` (normalisasi huruf kecil & spasi).
-   - Tahap 2: `meta_key` (`penulis_key | penerbit_key | tahun_key`) untuk duplikasi lintas bahasa.
-   - Memprioritaskan sitasi tertinggi & teks penulis terlengkap, menggabungkan metadata dengan `;`, serta menambah `jumlah_dosen_scholar`.
-4. **Ekstraksi Multi-Label (`petakan_metode_statistik()`):** Mencocokkan judul lintas bahasa (Indonesia–Inggris) dengan pola regex peka batas kata (`\b...\b`) berbantuan AI menjadi label majemuk (`bidang_metode`), `jumlah_bidang`, dan matriks indikator biner.
-5. **Visualisasi & Interpretasi (`ggplot2`):** Pembersihan lanjutan (`replace_na(sitasi, 0)`, filter tahun valid) dan pembuatan grafik di R.
-
----
-
-## Struktur Repositori (Rujukan)
+## 📁 Struktur Repository
 
 ```text
 pemetaan-bidang-riset-dosen-ssd/
-├── img/                                  # Aset visualisasi & diagram laporan
-├── scraping_publikasi_dosen_ssmi.R       # Crawling, scraping, deduplikasi & pemetaan regex
-├── visualisasi_hasil_bydosen.R           # Agregasi & grafik metrik per dosen
-├── visualisasi_hasil_bybidang.R          # Agregasi tren, co-occurrence & kontributor bidang
-├── url_dosen.csv                         # Daftar URL profil Google Scholar dosen
-├── semua_publikasi_dosen_stat_ipb.csv    # Cadangan hasil scraping
-├── publikasi_scholar_dosen_ssmi.csv      # Dataset per dosen (4.763 baris)
+├── data/
+│   ├── url_dosen.csv                         # Daftar URL profil dosen hasil crawling direktori
+│   ├── publikasi_scholar_dosen_ssmi.csv      # Dataset publikasi full hasil scraping (4.763 baris)
+│   └── publikasi_scholar_dosen_ssmi_unik.csv # Dataset publikasi unik terdeduplikasi (3.071 baris)
+├── img/
+│   ├── Alur Kerja.png                        # Diagram alur kerja pemetaan metodologi riset
+│   └── Output analisis * .png                # Output analisis
+├── script/
+│   ├── scraping_publikasi_dosen_ssmi.R      # Crawling, scraping Google Scholar, deduplikasi & pemetaan
+│   ├── visualisasi_hasil_bydosen.R           # Visualisasi & metrik karakteristik per dosen
+│   └── visualisasi_hasil_bybidang.R          # Visualisasi tren, co-occurrence & kontributor bidang
 └── README.md
 ```
 
-> Catatan: Sesuaikan nama berkas skrip/CSV jika terdapat perbedaan penamaan lokal di repositori Anda.
+## ⚙️ Alur Kerja & Komponen Utama
 
----
+![Alur Kerja Pemetaan Metodologi Riset Dosen](img/Alur%20Kerja.png)
 
-## Temuan Utama
+1. **Crawling Direktori & Normalisasi URL** (`rvest`, `xml2`, `dplyr::rows_patch()`).
+2. **Scraping Dinamis Google Scholar** (`chromote` headless, klik `#gsc_bpf_more`, jeda rate-limit, fallback CSV cadangan).
+3. **Deduplikasi Dua Tahap** (`hapus_duplikasi()`): menyatukan 1.692 entri duplikat/kolaborasi (35,52%) menjadi 3.071 publikasi unik.
+4. **Ekstraksi Multi-Label** (`petakan_metode_statistik()`): menghasilkan label `bidang_metode`, `jumlah_bidang`, dan matriks biner `metode_*`.
+5. **Visualisasi & Agregasi** (`ggplot2`, `tidyr::separate_rows()`, `hitung_h_index()`, `plot_dosen_per_bidang()`).
 
-- **Kolaborasi Internal Tinggi:** `1.310` publikasi unik (`42,66%`) melibatkan $\ge 2$ dosen (hingga 5 dosen). Publikasi kolaborasi cenderung lebih sering menerapkan pendekatan multi-metode.
-- **Produktivitas vs. Dampak:** Rata-rata publikasi per dosen `158,77` (median `144,0`, rentang `29–393`), sitasi `849,33` (median `567,0`, rentang `53–3.370`), dan estimasi *h-index* `11,77` (median `12,5`, rentang `4–22`). Pembagian kuadran terhadap median memisahkan `15` dosen di Kuadran I (tinggi/tinggi) dan `15` dosen di Kuadran III (rendah/rendah), dengan korelasi kuat (Pearson $r = 0,796$; Spearman $\rho = 0,885$).
-- **Dominasi & Pergeseran Tren (2020–2025 vs. 2014–2019):** Volume publikasi unik naik `55,50%` (`746` $\rightarrow$ `1.160`). *GLM & Regresi* (`552`; `18,0%`) dan *Machine Learning* (`430`; `14,0%`) memimpin volume, sementara *Text Analytics / NLP* mencatat lonjakan persentase tertinggi (`+350,0%`, `8` $\rightarrow$ `36`).
-- **Konsentrasi & Regenerasi:** *Machine Learning* dan *Clustering* ditekuni `30/30` dosen (`100%`), sedangkan *Statistical Quality Control (SQC)* (`2` dosen) dan *Data Visualization & Dashboard* (`3` dosen) paling terkonsentrasi. *Small Area Estimation (SAE)* juga menunjukkan tren penurunan (`-11`; `-24,4%`).
-- **Sinergi Metode:** `1.034` publikasi unik (`33,67%`) bersifat multi-metode. Pasangan terkuat pada matriks *co-occurrence* adalah *GLM & Regresi* $\times$ *Spatial, GIS & Geostatistika* (`94` publikasi) dan *GLM & Regresi* $\times$ *Machine Learning* (`65` publikasi).
+## 📊 Hasil Analisis
 
----
+### 👨‍🏫 A. Karakteristik Menurut Dosen (Dataset Per Dosen: 4.763 baris, 30 dosen)
 
-## Galeri Aset Visualisasi (`img/`)
+* **Statistik utama:** Publikasi rata-rata **158,77** (median 144,0; rentang 29–393), sitasi rata-rata **849,33** (median 567,0; rentang 53–3.370), dan estimasi h-index rata-rata **11,77** (median 12,5; rentang 4–22).
+* **Konsentrasi & korelasi:** 5 dosen paling produktif menyumbang **35,7%** entri publikasi dan 5 dosen bersitasi tertinggi menyumbang **45,4%** sitasi. Hubungan publikasi–sitasi kuat (Pearson $r = 0{,}796$; Spearman $\rho = 0{,}885$).
+* **Kuadran produktivitas vs dampak (median 144 pub & 567 sitasi):** **15 dosen** di Kuadran I (Tinggi–Tinggi) dan **15 dosen** di Kuadran III (Rendah–Rendah); 0 dosen di kuadran silang.
+* **Preferensi Top 1 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
 
-Daftar aset gambar yang dirujuk dari laporan (pastikan nama file di folder `img/` sesuai sebelum *push*):
+### 🔬 B. Karakteristik Menurut Bidang / Metodologi (Dataset Unik: 3.071 publikasi)
 
-| File di `img/` | Keterangan | Basis Data |
-| :--- | :--- | :--- |
-| `img/alur_kerja_pemetaan.png` | Alur kerja 5 tahap pemetaan metodologi riset dosen | Pipeline |
-| `img/peringkat_publikasi_dosen.png` | Peringkat dosen berdasarkan jumlah publikasi | Per dosen (`4.763`) |
-| `img/peringkat_sitasi_hindex.png` | Peringkat dosen berdasarkan total sitasi & estimasi *h-index* | Per dosen (`4.763`) |
-| `img/peta_produktivitas_sitasi.png` | Kuadran produktivitas vs. dampak sitasi dosen | Per dosen (`4.763`) |
-| `img/top3_bidang_per_dosen.png` | Top 3 bidang metodologi utama pada masing-masing dosen | Per dosen (`4.763`) |
-| `img/peringkat_bidang_metodologi.png` | Peringkat bidang metodologi paling banyak diteliti | Unik (`3.071`) |
-| `img/tren_top12_bidang_2010_2025.png` | Evolusi tren Top 12 bidang metodologi riset (2010–2025) | Unik (`3.071`) |
-| `img/pertumbuhan_bidang_periode.png` | Pertumbuhan publikasi per bidang (2020–2025 vs. 2014–2019) | Unik (`3.071`) |
-| `img/cakupan_dosen_per_bidang.png` | Jumlah dosen unik yang menekuni setiap bidang | Unik (`3.071`) |
-| `img/kombinasi_multimetode_bidang.png` | Proporsi metode tunggal vs. kombinasi multi-metode | Unik (`3.071`) |
-| `img/matriks_cooccurrence_top12.png` | Matriks kombinasi (*co-occurrence*) Top 12 bidang | Unik (`3.071`) |
-| `img/kontributor_bidang_*.png` | 29 grafik kontributor dosen per bidang metodologi | Unik (`3.071`) |
+* **Cakupan klasifikasi:** **2.150 publikasi (70,01%)** terpetakan ke bidang spesifik; **921 publikasi (29,99%)** masuk *Lainnya / Umum*; **1.034 publikasi (33,67%)** bersifat multi-metode.
+* **Bidang teratas:** GLM & Regresi (552; 18,0%), Machine Learning (430; 14,0%), Spatial, GIS & Geostatistika (266; 8,7%), Time Series & Forecasting (265; 8,6%), dan Clustering (224; 7,3%).
+* **Dampak sitasi per publikasi tinggi (volume kecil):** Chemometrics & Bioinformatika (44,31), Rancangan Percobaan / DOE & Mixture (23,15), Big Data & Data Engineering (17,21), dan Data Mining (13,86).
+* **Tren & pertumbuhan (2020–2025 vs. 2014–2019):** Volume unik naik **55,50%** (746 → 1.160). Lonjakan terbesar pada **Machine Learning** (+182; +313,8%), **Clustering** (+87; +228,9%), **GLM & Regresi** (+66; +44,0%), dan **Text Analytics / NLP** (+350,0% persentase). Penurunan terjadi pada SAE (-24,4%), DOE/Mixture (-34,6%), Statistical Downscaling & Iklim (-10,2%), dan Nonparametrik & Spline (-19,0%).
+* **Pemerataan dosen (dari 30 dosen):** Paling merata pada Machine Learning & Clustering (30/30), paling terkonsentrasi pada SQC (2/30) dan Data Visualization & Dashboard (3/30).
+* **Kombinasi & co-occurrence:** Paling integratif: Nonparametrik & Spline (90,9% kombinasi) & Bayesian (88,3%). Pasangan terkuat: GLM & Regresi × Spatial, GIS & Geostatistika (94), GLM & Regresi × Machine Learning (65), dan Machine Learning × Time Series & Forecasting (48).
+* **Kontributor utama (contoh klaster):**
+  * *Machine Learning:* Dr. Bagus Sartono (108; 14,0%).
+  * *GLM & Regresi:* Prof. Dr. Ir. Anik Djuraidah (89; 9,7%).
+  * *SAE:* Prof. Dr. Anang Kurnia (71; 27,2%).
 
----
+## 🖼️ Aset Visualisasi (`img/`)
 
-## Cara Menjalankan
+Sesuaikan nama berkas di bawah ini dengan nama file aktual di dalam folder `img/` repository Anda:
 
-1. **Clone repositori:**
-   ```bash
-   git clone https://github.com/bagasfebry/pemetaan-bidang-riset-dosen-ssd.git
-   cd pemetaan-bidang-riset-dosen-ssd
-   ```
-2. **Siapkan paket R:** `tidyverse`, `rvest`, `xml2`, `chromote`, `ggplot2`, `scales`.
-3. **Jalankan pipeline secara berurutan:**
-   - `scraping_publikasi_dosen_ssmi.R` (atau gunakan file cadangan CSV bila terkena *rate-limit*/CAPTCHA Google Scholar).
-   - `visualisasi_hasil_bydosen.R`
-   - `visualisasi_hasil_bybidang.R`
+| File di `img/` | Keterangan |
+| ----- | ----- |
+| `img/Alur Kerja.png` | Alur Kerja Pemetaan Metodologi Riset Dosen |
+| `img/dosen_1_total_publikasi.png` | Peringkat Dosen Berdasarkan Jumlah Publikasi |
+| `img/dosen_2_total_sitasi_hindex.png` | Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index |
+| `img/dosen_3_produktivitas_vs_sitasi.png` | Peta Produktivitas vs. Dampak Sitasi Dosen |
+| `img/dosen_4_top3_bidang_per_dosen.png` | Top 3 Bidang Metodologi Utama per Dosen |
+| `img/bidang_1_paling_banyak_diteliti.png` | Peringkat Bidang Metodologi Paling Banyak Diteliti |
+| `img/bidang_2_tren_metodologi.png` | Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025) |
+| `img/bidang_3_popularitas.png` | Pertumbuhan Publikasi per Bidang (2020–2025 vs 2014–2019) |
+| `img/bidang_4_cakupan_dosen.png` | Jumlah Dosen yang Menekuni Setiap Bidang Metodologi |
+| `img/bidang_5_tunggal_vs_kombinasi.png` | Tingkat Kombinasi Multi-Metode per Bidang Publikasi |
+| `img/bidang_6_cooccurrence_metode.png` | Matriks Kombinasi (Co-occurrence) Top 12 Bidang Metodologi |
+| `img/bidang_7_penekun_*.png` | Dosen yang Menekuni Bidang * |
 
----
+## ⚠️ Keterbatasan & Rekomendasi
 
-## Keterbatasan & Rekomendasi Lanjutan
-
-- **Validasi lintas sumber:** Integrasi DOI (`OpenAlex`, `Crossref`, `Scopus`, `SINTA`) untuk mengurangi duplikasi lintas bahasa, *missing metadata*, dan anomali tahun (misalnya tahun `1707` atau `> tahun berjalan + 1`).
-- **Klasifikasi semantik:** Memperluas ekstraksi dari judul ke abstrak/*keywords* serta menyelaraskan jumlah kategori skrip (`26` vs `29` kategori) dan pola regex yang tumpang tindih.
+* **Validasi sumber:** Tambahkan cross-check berbasis DOI (OpenAlex, Crossref, Scopus, SINTA) untuk mengurangi duplikasi lintas bahasa & CAPTCHA Google Scholar.
+* **Kualitas teks & skema:** Perluas ekstraksi ke abstrak/keywords, perbaiki normalisasi UTF-8 sejak impor, dan harmonisasikan jumlah kategori skrip (26/27 vs 29 kategori).
