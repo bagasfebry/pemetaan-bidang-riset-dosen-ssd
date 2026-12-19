@@ -58,14 +58,23 @@ pemetaan-bidang-riset-dosen-ssd/
 <details>
 <summary>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</summary>
 
-![Peringkat Dosen Berdasarkan Jumlah Publikasi](img/dosen_1_total_publikasi.png)
-![Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index](img/dosen_2_total_sitasi_hindex.png)
+| Peringkat Publikasi | Total Sitasi & Estimasi h-Index |
+| :---: | :---: |
+| ![Peringkat Dosen Berdasarkan Jumlah Publikasi](img/dosen_1_total_publikasi.png) | ![Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index](img/dosen_2_total_sitasi_hindex.png) |
 
 </details>
 
 * **Kuadran produktivitas vs dampak (median 144 pub & 567 sitasi):** **15 dosen** di Kuadran I (Tinggi–Tinggi) dan **15 dosen** di Kuadran III (Rendah–Rendah); 0 dosen di kuadran silang.
 
-![Peta Produktivitas vs. Dampak Sitasi Dosen](img/dosen_3_produktivitas_vs_sitasi.png)
+<details>
+<summary>Lihat grafik: Peta Produktivitas vs. Dampak Sitasi Dosen</summary>
+
+| Produktivitas vs Sitasi |
+| :---: |
+| ![Peta Produktivitas vs. Dampak Sitasi Dosen](img/dosen_3_produktivitas_vs_sitasi.png) |
+
+</details>
+
 
 * **Preferensi Top 1 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
 
@@ -77,15 +86,23 @@ pemetaan-bidang-riset-dosen-ssd/
 * **Bidang teratas:** GLM & Regresi (552; 18,0%), Machine Learning (430; 14,0%), Spatial, GIS & Geostatistika (266; 8,7%), Time Series & Forecasting (265; 8,6%), dan Clustering (224; 7,3%).
 * **Dampak sitasi per publikasi tinggi (volume kecil):** Chemometrics & Bioinformatika (44,31), Rancangan Percobaan / DOE & Mixture (23,15), Big Data & Data Engineering (17,21), dan Data Mining (13,86).
 
-![Peringkat Bidang Metodologi Paling Banyak Diteliti](img/bidang_1_paling_banyak_diteliti.png)
+<details>
+<summary>Lihat grafik: PetaPeringkat Bidang Metodologi Paling Banyak Diteliti</summary>
+
+|Bidang Populer |
+| :---: |
+| ![Peringkat Bidang Metodologi Paling Banyak Diteliti](img/bidang_1_paling_banyak_diteliti.png) |
+
+</details>
 
 * **Tren & pertumbuhan (2020–2025 vs. 2014–2019):** Volume unik naik **55,50%** (746 → 1.160). Lonjakan terbesar pada **Machine Learning** (+182; +313,8%), **Clustering** (+87; +228,9%), **GLM & Regresi** (+66; +44,0%), dan **Text Analytics / NLP** (+350,0% persentase). Penurunan terjadi pada SAE (-24,4%), DOE/Mixture (-34,6%), Statistical Downscaling & Iklim (-10,2%), dan Nonparametrik & Spline (-19,0%).
 
 <details>
 <summary>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</summary>
 
-![Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025)](img/bidang_2_tren_metodologi.png)
-![Pertumbuhan Publikasi per Bidang (2020–2025 vs. 2014–2019)](img/bidang_3_popularitas.png)
+| Tren Metodologi | Popularitas |
+| :---: | :---: |
+| ![Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025)](img/bidang_2_tren_metodologi.png) | ![Pertumbuhan Publikasi per Bidang (2020–2025 vs. 2014–2019)](img/bidang_3_popularitas.png) |
 
 </details>
 
