@@ -72,7 +72,7 @@ pemetaan-bidang-riset-dosen-ssd/
 
 ## 🖼️ Aset Visualisasi (`img/`)
 
-Sesuaikan nama berkas di bawah ini dengan nama file aktual di dalam folder `img/` repository Anda:
+Output analisis lebih lanjut dapat dilihat pada folder `img`:
 
 | File di `img/` | Keterangan |
 | ----- | ----- |
