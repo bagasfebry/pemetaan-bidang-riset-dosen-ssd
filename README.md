@@ -54,17 +54,55 @@ pemetaan-bidang-riset-dosen-ssd/
 
 * **Statistik utama:** Publikasi rata-rata **158,77** (median 144,0; rentang 29–393), sitasi rata-rata **849,33** (median 567,0; rentang 53–3.370), dan estimasi h-index rata-rata **11,77** (median 12,5; rentang 4–22).
 * **Konsentrasi & korelasi:** 5 dosen paling produktif menyumbang **35,7%** entri publikasi dan 5 dosen bersitasi tertinggi menyumbang **45,4%** sitasi. Hubungan publikasi–sitasi kuat (Pearson $r = 0{,}796$; Spearman $\rho = 0{,}885$).
+
+<details>
+<summary>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</summary>
+
+![Peringkat Dosen Berdasarkan Jumlah Publikasi](img/dosen_1_total_publikasi.png)
+![Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index](img/dosen_2_total_sitasi_hindex.png)
+
+</details>
+
 * **Kuadran produktivitas vs dampak (median 144 pub & 567 sitasi):** **15 dosen** di Kuadran I (Tinggi–Tinggi) dan **15 dosen** di Kuadran III (Rendah–Rendah); 0 dosen di kuadran silang.
+
+![Peta Produktivitas vs. Dampak Sitasi Dosen](img/dosen_3_produktivitas_vs_sitasi.png)
+
 * **Preferensi Top 1 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
+
+![Top 3 Bidang Metodologi Utama per Dosen](img/dosen_4_top3_bidang_per_dosen.png)
 
 ### 🔬 B. Karakteristik Menurut Bidang / Metodologi (Dataset Unik: 3.071 publikasi)
 
 * **Cakupan klasifikasi:** **2.150 publikasi (70,01%)** terpetakan ke bidang spesifik; **921 publikasi (29,99%)** masuk *Lainnya / Umum*; **1.034 publikasi (33,67%)** bersifat multi-metode.
 * **Bidang teratas:** GLM & Regresi (552; 18,0%), Machine Learning (430; 14,0%), Spatial, GIS & Geostatistika (266; 8,7%), Time Series & Forecasting (265; 8,6%), dan Clustering (224; 7,3%).
 * **Dampak sitasi per publikasi tinggi (volume kecil):** Chemometrics & Bioinformatika (44,31), Rancangan Percobaan / DOE & Mixture (23,15), Big Data & Data Engineering (17,21), dan Data Mining (13,86).
+
+![Peringkat Bidang Metodologi Paling Banyak Diteliti](img/bidang_1_paling_banyak_diteliti.png)
+
 * **Tren & pertumbuhan (2020–2025 vs. 2014–2019):** Volume unik naik **55,50%** (746 → 1.160). Lonjakan terbesar pada **Machine Learning** (+182; +313,8%), **Clustering** (+87; +228,9%), **GLM & Regresi** (+66; +44,0%), dan **Text Analytics / NLP** (+350,0% persentase). Penurunan terjadi pada SAE (-24,4%), DOE/Mixture (-34,6%), Statistical Downscaling & Iklim (-10,2%), dan Nonparametrik & Spline (-19,0%).
+
+<details>
+<summary>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</summary>
+
+![Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025)](img/bidang_2_tren_metodologi.png)
+![Pertumbuhan Publikasi per Bidang (2020–2025 vs. 2014–2019)](img/bidang_3_popularitas.png)
+
+</details>
+
 * **Pemerataan dosen (dari 30 dosen):** Paling merata pada Machine Learning & Clustering (30/30), paling terkonsentrasi pada SQC (2/30) dan Data Visualization & Dashboard (3/30).
+
+![Jumlah Dosen yang Menekuni Setiap Bidang Metodologi](img/bidang_4_cakupan_dosen.png)
+
 * **Kombinasi & co-occurrence:** Paling integratif: Nonparametrik & Spline (90,9% kombinasi) & Bayesian (88,3%). Pasangan terkuat: GLM & Regresi × Spatial, GIS & Geostatistika (94), GLM & Regresi × Machine Learning (65), dan Machine Learning × Time Series & Forecasting (48).
+
+<details>
+<summary>Lihat grafik: Kombinasi Multi-Metode & Matriks Co-occurrence</summary>
+
+![Tingkat Kombinasi Multi-Metode per Bidang Publikasi](img/bidang_5_tunggal_vs_kombinasi.png)
+![Matriks Kombinasi (Co-occurrence) Top 12 Bidang Metodologi](img/bidang_6_cooccurrence_metode.png)
+
+</details>
+
 * **Kontributor utama (contoh klaster):**
   * *Machine Learning:* Dr. Bagus Sartono (108; 14,0%).
   * *GLM & Regresi:* Prof. Dr. Ir. Anik Djuraidah (89; 9,7%).
