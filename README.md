@@ -133,7 +133,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
   - **Pilar klasik dominan:** *GLM & Regresi* (918 keterlibatan; 29 dosen) dipimpin oleh Prof. Dr. Ir. Anik Djuraidah (89; 9,7%), Prof. Dr. Ir. Muhammad Nur Aidi (77; 8,4%), dan Prof. Dr. Anang Kurnia (74; 8,1%).
   - **Konsentrasi tinggi / risiko regenerasi:** *Small Area Estimation (SAE)* (261 keterlibatan; 18 dosen) sangat bertumpu pada Prof. Dr. Anang Kurnia (71; 27,2%), Prof. Dr. Ir. Khairil Anwar Notodiputro (67; 25,7%), dan Dr. Kusman Sadik (40; 15,3%).
 
-    <summary>📂 <b>Lihat seluruh 29 grafik penekun per bidang (klik untuk membuka)</b></summary>
+    <summary>📂 <b>Lihat seluruh 29 grafik minat dosen per bidang/metodologi (klik untuk membuka)</b></summary>
 
     | No | Bidang/Metodologi | Tautan Gambar |
     | :---: | :--- | :--- |
