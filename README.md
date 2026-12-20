@@ -11,6 +11,25 @@ Repository ini berisi implementasi Mini Project mata kuliah **Pemrograman Statis
 * **Cindy Mayesra Azahra** — M0501261062
 * **Salvador Sarmento** — M0501261801
 
+## 📁 Struktur Repository
+
+```text
+pemetaan-bidang-riset-dosen-ssd/
+├── data/
+│   ├── url_dosen.csv                           # Daftar URL profil dosen hasil crawling direktori
+│   ├── publikasi_scholar_dosen_ssmi.csv        # Dataset publikasi full hasil scraping (4.763 baris)
+│   └── publikasi_scholar_dosen_ssmi_unik.csv   # Dataset publikasi unik terdeduplikasi (3.071 baris)
+├── img/
+│   ├── Alur Kerja.png                          # Diagram alur kerja pemetaan metodologi riset
+│   └── Output analisis * .png                  # Output analisis
+├── script/
+│   ├── scraping_publikasi_dosen_ssmi.R         # Crawling, scraping Google Scholar, deduplikasi & pemetaan
+│   ├── visualisasi_hasil_bydosen.R             # Visualisasi & metrik karakteristik per dosen
+│   └── visualisasi_hasil_bybidang.R            # Visualisasi tren, co-occurrence & kontributor bidang
+├── Laporan_Pemetaan Bidang Riset Dosen SSD.pdf # Laporan Mini Project
+└── README.md
+```
+
 ## 🎯 Ringkasan Masalah & Tujuan
 
 Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, prosiding, dan repositori buku. Proyek ini bertujuan untuk:
@@ -19,24 +38,6 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 2. Membersihkan anomali, menangani missing values, dan melakukan deduplikasi dua tahap (`judul_key` & `meta_key`) untuk menghasilkan dataset per dosen (4.763 baris) dan publikasi unik (3.071 baris).
 3. Melakukan ekstraksi multi-label berbasis regex (`stringr::str_detect()`) dengan kamus kata kunci berbantuan AI.
 4. Menyajikan analisis bibliometrik (termasuk estimasi h-index) dan visualisasi kepakaran dosen serta tren bidang.
-
-## 📁 Struktur Repository
-
-```text
-pemetaan-bidang-riset-dosen-ssd/
-├── data/
-│   ├── url_dosen.csv                         # Daftar URL profil dosen hasil crawling direktori
-│   ├── publikasi_scholar_dosen_ssmi.csv      # Dataset publikasi full hasil scraping (4.763 baris)
-│   └── publikasi_scholar_dosen_ssmi_unik.csv # Dataset publikasi unik terdeduplikasi (3.071 baris)
-├── img/
-│   ├── Alur Kerja.png                        # Diagram alur kerja pemetaan metodologi riset
-│   └── Output analisis * .png                # Output analisis
-├── script/
-│   ├── scraping_publikasi_dosen_ssmi.R      # Crawling, scraping Google Scholar, deduplikasi & pemetaan
-│   ├── visualisasi_hasil_bydosen.R           # Visualisasi & metrik karakteristik per dosen
-│   └── visualisasi_hasil_bybidang.R          # Visualisasi tren, co-occurrence & kontributor bidang
-└── README.md
-```
 
 ## ⚙️ Alur Kerja & Komponen Utama
 
@@ -54,31 +55,33 @@ pemetaan-bidang-riset-dosen-ssd/
 
 * **Statistik utama:** Publikasi rata-rata **158,77** (median 144,0; rentang 29–393), sitasi rata-rata **849,33** (median 567,0; rentang 53–3.370), dan estimasi h-index rata-rata **11,77** (median 12,5; rentang 4–22).
 * **Konsentrasi & korelasi:** 5 dosen paling produktif menyumbang **35,7%** entri publikasi dan 5 dosen bersitasi tertinggi menyumbang **45,4%** sitasi. Hubungan publikasi–sitasi kuat (Pearson $r = 0{,}796$; Spearman $\rho = 0{,}885$).
+  <details>
+  <summary>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</summary>
 
-<details>
-<summary>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</summary>
+  | Peringkat Publikasi | Total Sitasi & Estimasi h-Index |
+  | :---: | :---: |
+  | ![Peringkat Dosen Berdasarkan Jumlah Publikasi](img/dosen_1_total_publikasi.png) | ![Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index](img/dosen_2_total_sitasi_hindex.png) |
 
-| Peringkat Publikasi | Total Sitasi & Estimasi h-Index |
-| :---: | :---: |
-| ![Peringkat Dosen Berdasarkan Jumlah Publikasi](img/dosen_1_total_publikasi.png) | ![Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index](img/dosen_2_total_sitasi_hindex.png) |
-
-</details>
+  </details>
 
 * **Kuadran produktivitas vs dampak (median 144 pub & 567 sitasi):** **15 dosen** di Kuadran I (Tinggi–Tinggi) dan **15 dosen** di Kuadran III (Rendah–Rendah); 0 dosen di kuadran silang.
 
-<details>
-<summary>Lihat grafik: Peta Produktivitas vs. Dampak Sitasi Dosen</summary>
+  <details>
+  <summary>Lihat grafik: Peta Produktivitas vs. Dampak Sitasi Dosen</summary>
 
-| Produktivitas vs Sitasi |
-| :---: |
-| ![Peta Produktivitas vs. Dampak Sitasi Dosen](img/dosen_3_produktivitas_vs_sitasi.png) |
+  | Produktivitas vs Sitasi |
+  | :---: |
+  | ![Peta Produktivitas vs. Dampak Sitasi Dosen](img/dosen_3_produktivitas_vs_sitasi.png) |
 
-</details>
+  </details>
 
 
 * **Preferensi Top 1 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
 
-![Top 3 Bidang Metodologi Utama per Dosen](img/dosen_4_top3_bidang_per_dosen.png)
+  | Top 3 Bidang Utama Dosen Statistika dan Sains Data IPB |
+  | :---: |
+  | ![Top 3 Bidang Metodologi Utama per Dosen](img/dosen_4_top3_bidang_per_dosen.png) |
+
 
 ### 🔬 B. Karakteristik Menurut Bidang / Metodologi (Dataset Unik: 3.071 publikasi)
 
@@ -86,39 +89,42 @@ pemetaan-bidang-riset-dosen-ssd/
 * **Bidang teratas:** GLM & Regresi (552; 18,0%), Machine Learning (430; 14,0%), Spatial, GIS & Geostatistika (266; 8,7%), Time Series & Forecasting (265; 8,6%), dan Clustering (224; 7,3%).
 * **Dampak sitasi per publikasi tinggi (volume kecil):** Chemometrics & Bioinformatika (44,31), Rancangan Percobaan / DOE & Mixture (23,15), Big Data & Data Engineering (17,21), dan Data Mining (13,86).
 
-<details>
-<summary>Lihat grafik: PetaPeringkat Bidang Metodologi Paling Banyak Diteliti</summary>
-
-|Bidang Populer |
-| :---: |
-| ![Peringkat Bidang Metodologi Paling Banyak Diteliti](img/bidang_1_paling_banyak_diteliti.png) |
-
-</details>
+  |Bidang Populer |
+  | :---: |
+  | ![Peringkat Bidang Metodologi Paling Banyak Diteliti](img/bidang_1_paling_banyak_diteliti.png) |
 
 * **Tren & pertumbuhan (2020–2025 vs. 2014–2019):** Volume unik naik **55,50%** (746 → 1.160). Lonjakan terbesar pada **Machine Learning** (+182; +313,8%), **Clustering** (+87; +228,9%), **GLM & Regresi** (+66; +44,0%), dan **Text Analytics / NLP** (+350,0% persentase). Penurunan terjadi pada SAE (-24,4%), DOE/Mixture (-34,6%), Statistical Downscaling & Iklim (-10,2%), dan Nonparametrik & Spline (-19,0%).
 
-<details>
-<summary>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</summary>
+  <details>
+  <summary>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</summary>
 
-| Tren Metodologi | Popularitas |
-| :---: | :---: |
-| ![Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025)](img/bidang_2_tren_metodologi.png) | ![Pertumbuhan Publikasi per Bidang (2020–2025 vs. 2014–2019)](img/bidang_3_popularitas.png) |
+  | Tren Metodologi | Popularitas |
+  | :---: | :---: |
+  | ![Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025)](img/bidang_2_tren_metodologi.png) | ![Pertumbuhan Publikasi per Bidang (2020–2025 vs. 2014–2019)](img/bidang_3_popularitas.png) |
 
-</details>
+  </details>
 
 * **Pemerataan dosen (dari 30 dosen):** Paling merata pada Machine Learning & Clustering (30/30), paling terkonsentrasi pada SQC (2/30) dan Data Visualization & Dashboard (3/30).
 
-![Jumlah Dosen yang Menekuni Setiap Bidang Metodologi](img/bidang_4_cakupan_dosen.png)
+  <details>
+  <summary>Lihat grafik: Minat Riset Dosen</summary>
+
+  | Minat Riset Dosen |
+  | :---: |
+  | ![Jumlah Dosen yang Menekuni Setiap Bidang Metodologi](img/bidang_4_cakupan_dosen.png) |
+
+  </details>
 
 * **Kombinasi & co-occurrence:** Paling integratif: Nonparametrik & Spline (90,9% kombinasi) & Bayesian (88,3%). Pasangan terkuat: GLM & Regresi × Spatial, GIS & Geostatistika (94), GLM & Regresi × Machine Learning (65), dan Machine Learning × Time Series & Forecasting (48).
 
-<details>
-<summary>Lihat grafik: Kombinasi Multi-Metode & Matriks Co-occurrence</summary>
+  <details>
+  <summary>Lihat grafik: Kombinasi Multi-Metode & Matriks Co-occurrence</summary>
 
-![Tingkat Kombinasi Multi-Metode per Bidang Publikasi](img/bidang_5_tunggal_vs_kombinasi.png)
-![Matriks Kombinasi (Co-occurrence) Top 12 Bidang Metodologi](img/bidang_6_cooccurrence_metode.png)
+  | Persentase | Matriks Kombinas |
+  | :---: | :---: |
+  | ![Tingkat Kombinasi Multi-Metode per Bidang Publikasi](img/bidang_5_tunggal_vs_kombinasi.png) | ![Matriks Kombinasi (Co-occurrence) Top 12 Bidang Metodologi](img/bidang_6_cooccurrence_metode.png) |
 
-</details>
+  </details>
 
 * **Kontributor utama (contoh klaster):**
   * *Machine Learning:* Dr. Bagus Sartono (108; 14,0%).
