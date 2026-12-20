@@ -127,7 +127,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
   </details>
 
 * **Kontributor Riset Setiap Bidang (29 Bidang Metodologi):**
-  Grafik-grafik pada bagian ini dihasilkan secara otomatis melalui perulangan `plot_dosen_per_bidang()` (total **29 berkas** di `bidang_7_penekun.zip`, `bidang_7_penekun_1.png` – `bidang_7_penekun_29.png`) untuk menelusuri distribusi keterlibatan dosen pada tiap bidang metodologi.
+  Grafik-grafik pada bagian ini dihasilkan secara otomatis melalui perulangan `plot_dosen_per_bidang()` untuk menelusuri distribusi keterlibatan dosen pada tiap bidang metodologi.
 
   - **Klaster merata & luas:** *Machine Learning* (771 keterlibatan; 30 dosen) dipimpin oleh Dr. Bagus Sartono (108; 14,0%), Prof. Dr. Ir. Khairil Anwar Notodiputro (58; 7,5%), dan Dr. Agus Mohamad Soleh (54; 7,0%).
   - **Pilar klasik dominan:** *GLM & Regresi* (918 keterlibatan; 29 dosen) dipimpin oleh Prof. Dr. Ir. Anik Djuraidah (89; 9,7%), Prof. Dr. Ir. Muhammad Nur Aidi (77; 8,4%), dan Prof. Dr. Anang Kurnia (74; 8,1%).
