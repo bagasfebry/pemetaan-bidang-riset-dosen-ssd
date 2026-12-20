@@ -1,4 +1,4 @@
-# Ekstraksi dan Pemetaan Bidang Metodologi Riset Dosen Statistika dan Sains Data IPB University
+# Ekstraksi dan Pemetaan Bidang Metodologi Riset Dosen Statistika dan Sains Data IPB University Berbasis Web Scraping Google Scholar
 
 Repository ini berisi implementasi Mini Project mata kuliah **Pemrograman Statistika (STA2561)** — Program Studi Magister Statistika dan Sains Data, **IPB University** (2026). Proyek ini mengotomatisasi pengumpulan profil dan metadata publikasi Google Scholar dosen, melakukan deduplikasi dua tahap, memetakan judul publikasi ke bidang metodologi riset secara multi-label (berbantuan AI & regex), serta menyajikan visualisasi berbasis `ggplot2`.
 
@@ -56,7 +56,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 * **Statistik utama:** Publikasi rata-rata **158,77** (median 144,0; rentang 29–393), sitasi rata-rata **849,33** (median 567,0; rentang 53–3.370), dan estimasi h-index rata-rata **11,77** (median 12,5; rentang 4–22).
 * **Konsentrasi & korelasi:** 5 dosen paling produktif menyumbang **35,7%** entri publikasi dan 5 dosen bersitasi tertinggi menyumbang **45,4%** sitasi. Hubungan publikasi–sitasi kuat (Pearson $r = 0{,}796$; Spearman $\rho = 0{,}885$).
   <details>
-  <summary>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</summary>
+  <summary>📊 <b>Lihat grafik: Peringkat Publikasi, Sitasi & Estimasi h-Index</b></summary>
 
   | Peringkat Publikasi | Total Sitasi & Estimasi h-Index |
   | :---: | :---: |
@@ -67,7 +67,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 * **Kuadran produktivitas vs dampak (median 144 pub & 567 sitasi):** **15 dosen** di Kuadran I (Tinggi–Tinggi) dan **15 dosen** di Kuadran III (Rendah–Rendah); 0 dosen di kuadran silang.
 
   <details>
-  <summary>Lihat grafik: Peta Produktivitas vs. Dampak Sitasi Dosen</summary>
+  <summary>📊 <b>Lihat grafik: Peta Produktivitas vs. Dampak Sitasi Dosen</b></summary>
 
   | Produktivitas vs Sitasi |
   | :---: |
@@ -96,7 +96,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 * **Tren & pertumbuhan (2020–2025 vs. 2014–2019):** Volume unik naik **55,50%** (746 → 1.160). Lonjakan terbesar pada **Machine Learning** (+182; +313,8%), **Clustering** (+87; +228,9%), **GLM & Regresi** (+66; +44,0%), dan **Text Analytics / NLP** (+350,0% persentase). Penurunan terjadi pada SAE (-24,4%), DOE/Mixture (-34,6%), Statistical Downscaling & Iklim (-10,2%), dan Nonparametrik & Spline (-19,0%).
 
   <details>
-  <summary>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</summary>
+  <summary>📊 <b>Lihat grafik: Evolusi Tren (2010–2025) & Pertumbuhan Dua Periode</b></summary>
 
   | Tren Metodologi | Popularitas |
   | :---: | :---: |
@@ -107,7 +107,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 * **Pemerataan dosen (dari 30 dosen):** Paling merata pada Machine Learning & Clustering (30/30), paling terkonsentrasi pada SQC (2/30) dan Data Visualization & Dashboard (3/30).
 
   <details>
-  <summary>Lihat grafik: Minat Riset Dosen</summary>
+  <summary>📊 <b>Lihat grafik: Minat Riset Dosen</b></summary>
 
   | Minat Riset Dosen |
   | :---: |
@@ -118,7 +118,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 * **Kombinasi & co-occurrence:** Paling integratif: Nonparametrik & Spline (90,9% kombinasi) & Bayesian (88,3%). Pasangan terkuat: GLM & Regresi × Spatial, GIS & Geostatistika (94), GLM & Regresi × Machine Learning (65), dan Machine Learning × Time Series & Forecasting (48).
 
   <details>
-  <summary>Lihat grafik: Kombinasi Multi-Metode & Matriks Co-occurrence</summary>
+  <summary>📊 <b>Lihat grafik: Kombinasi Multi-Metode & Matriks Co-occurrence</b></summary>
 
   | Persentase | Matriks Kombinas |
   | :---: | :---: |
@@ -126,29 +126,49 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
 
   </details>
 
-* **Kontributor utama (contoh klaster):**
-  * *Machine Learning:* Dr. Bagus Sartono (108; 14,0%).
-  * *GLM & Regresi:* Prof. Dr. Ir. Anik Djuraidah (89; 9,7%).
-  * *SAE:* Prof. Dr. Anang Kurnia (71; 27,2%).
+* **Kontributor Riset Setiap Bidang (29 Bidang Metodologi):**
+  Grafik-grafik pada bagian ini dihasilkan secara otomatis melalui perulangan `plot_dosen_per_bidang()` (total **29 berkas** di `bidang_7_penekun.zip`, `bidang_7_penekun_1.png` – `bidang_7_penekun_29.png`) untuk menelusuri distribusi keterlibatan dosen pada tiap bidang metodologi.
 
-## 🖼️ Aset Visualisasi (`img/`)
+  - **Klaster merata & luas:** *Machine Learning* (771 keterlibatan; 30 dosen) dipimpin oleh Dr. Bagus Sartono (108; 14,0%), Prof. Dr. Ir. Khairil Anwar Notodiputro (58; 7,5%), dan Dr. Agus Mohamad Soleh (54; 7,0%).
+  - **Pilar klasik dominan:** *GLM & Regresi* (918 keterlibatan; 29 dosen) dipimpin oleh Prof. Dr. Ir. Anik Djuraidah (89; 9,7%), Prof. Dr. Ir. Muhammad Nur Aidi (77; 8,4%), dan Prof. Dr. Anang Kurnia (74; 8,1%).
+  - **Konsentrasi tinggi / risiko regenerasi:** *Small Area Estimation (SAE)* (261 keterlibatan; 18 dosen) sangat bertumpu pada Prof. Dr. Anang Kurnia (71; 27,2%), Prof. Dr. Ir. Khairil Anwar Notodiputro (67; 25,7%), dan Dr. Kusman Sadik (40; 15,3%).
 
-Output analisis lebih lanjut dapat dilihat pada folder `img`:
+    <details>
+    <summary>📂 <b>Lihat seluruh 29 grafik penekun per bidang (klik untuk membuka)</b></summary>
 
-| File di `img/` | Keterangan |
-| ----- | ----- |
-| `img/Alur Kerja.png` | Alur Kerja Pemetaan Metodologi Riset Dosen |
-| `img/dosen_1_total_publikasi.png` | Peringkat Dosen Berdasarkan Jumlah Publikasi |
-| `img/dosen_2_total_sitasi_hindex.png` | Peringkat Dosen Berdasarkan Total Sitasi & Estimasi h-Index |
-| `img/dosen_3_produktivitas_vs_sitasi.png` | Peta Produktivitas vs. Dampak Sitasi Dosen |
-| `img/dosen_4_top3_bidang_per_dosen.png` | Top 3 Bidang Metodologi Utama per Dosen |
-| `img/bidang_1_paling_banyak_diteliti.png` | Peringkat Bidang Metodologi Paling Banyak Diteliti |
-| `img/bidang_2_tren_metodologi.png` | Evolusi Tren Top 12 Bidang Metodologi Riset (2010–2025) |
-| `img/bidang_3_popularitas.png` | Pertumbuhan Publikasi per Bidang (2020–2025 vs 2014–2019) |
-| `img/bidang_4_cakupan_dosen.png` | Jumlah Dosen yang Menekuni Setiap Bidang Metodologi |
-| `img/bidang_5_tunggal_vs_kombinasi.png` | Tingkat Kombinasi Multi-Metode per Bidang Publikasi |
-| `img/bidang_6_cooccurrence_metode.png` | Matriks Kombinasi (Co-occurrence) Top 12 Bidang Metodologi |
-| `img/bidang_7_penekun_*.png` | Dosen yang Menekuni Bidang * |
+    | No | File Gambar | Keterangan / Pemetaan Bidang |
+    | :---: | :--- | :--- |
+    | 1 | `img/bidang_7_penekun_1.png` | GLM dan Regresi |
+    | 2 | `img/bidang_7_penekun_2.png` | Mixed/Multilevel Models |
+    | 3 | `img/bidang_7_penekun_3.png` | Data Panel dan Ekonometrika |
+    | 4 | `img/bidang_7_penekun_4.png` | Nonparametrik dan Spline |
+    | 5 | `img/bidang_7_penekun_5.png` | SEM, PLS dan Path Analysis |
+    | 6 | `img/bidang_7_penekun_6.png` | Small Area Estimation (SAE) |
+    | 7 | `img/bidang_7_penekun_7.png` | Spatial, GIS dan Geostatistika |
+    | 8 | `img/bidang_7_penekun_8.png` | Time Series dan Forecasting |
+    | 9 | `img/bidang_7_penekun_9.png` | Statistical Downscaling dan Iklim |
+    | 10 | `img/bidang_7_penekun_10.png` | Machine Learning |
+    | 11 | `img/bidang_7_penekun_11.png` | Data Mining |
+    | 12 | `img/bidang_7_penekun_12.png` | Clustering |
+    | 13 | `img/bidang_7_penekun_13.png` | Multivariat |
+    | 14 | `img/bidang_7_penekun_14.png` | Big Data dan Data Engineering |
+    | 15 | `img/bidang_7_penekun_15.png` | Data Visualization dan Dashboard |
+    | 16 | `img/bidang_7_penekun_16.png` | Text Analytics/NLP |
+    | 17 | `img/bidang_7_penekun_17.png` | Aktuaria, Asuransi dan Keuangan |
+    | 18 | `img/bidang_7_penekun_18.png` | Regularization (Lasso/Ridge) |
+    | 19 | `img/bidang_7_penekun_19.png` | Uji Hipotesis dan Seleksi Peubah |
+    | 20 | `img/bidang_7_penekun_20.png` | Bayesian |
+    | 21 | `img/bidang_7_penekun_21.png` | Survival Analysis |
+    | 22 | `img/bidang_7_penekun_22.png` | Extreme Value, Copula dan Distribusi |
+    | 23 | `img/bidang_7_penekun_23.png` | Outlier, Imputasi dan Robust |
+    | 24 | `img/bidang_7_penekun_24.png` | Rancangan Percobaan (DOE/Mixture) |
+    | 25 | `img/bidang_7_penekun_25.png` | Sampling dan Survei |
+    | 26 | `img/bidang_7_penekun_26.png` | Simulasi, Optimasi, dan Stokastik |
+    | 27 | `img/bidang_7_penekun_27.png` | Statitical Quality Control (SQC) |
+    | 28 | `img/bidang_7_penekun_28.png` | Chemometrics dan Bioinformatika |
+    | 29 | `img/bidang_7_penekun_29.png` | Validitas, Survei dan Psikometrika |
+
+</details>
 
 ## ⚠️ Keterbatasan & Rekomendasi
 
