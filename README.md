@@ -133,42 +133,39 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
   - **Pilar klasik dominan:** *GLM & Regresi* (918 keterlibatan; 29 dosen) dipimpin oleh Prof. Dr. Ir. Anik Djuraidah (89; 9,7%), Prof. Dr. Ir. Muhammad Nur Aidi (77; 8,4%), dan Prof. Dr. Anang Kurnia (74; 8,1%).
   - **Konsentrasi tinggi / risiko regenerasi:** *Small Area Estimation (SAE)* (261 keterlibatan; 18 dosen) sangat bertumpu pada Prof. Dr. Anang Kurnia (71; 27,2%), Prof. Dr. Ir. Khairil Anwar Notodiputro (67; 25,7%), dan Dr. Kusman Sadik (40; 15,3%).
 
-    <details>
     <summary>📂 <b>Lihat seluruh 29 grafik penekun per bidang (klik untuk membuka)</b></summary>
 
-    | No | File Gambar | Keterangan / Pemetaan Bidang |
+    | No | Bidang/Metodologi | Tautan Gambar |
     | :---: | :--- | :--- |
-    | 1 | `img/bidang_7_penekun_1.png` | GLM dan Regresi |
-    | 2 | `img/bidang_7_penekun_2.png` | Mixed/Multilevel Models |
-    | 3 | `img/bidang_7_penekun_3.png` | Data Panel dan Ekonometrika |
-    | 4 | `img/bidang_7_penekun_4.png` | Nonparametrik dan Spline |
-    | 5 | `img/bidang_7_penekun_5.png` | SEM, PLS dan Path Analysis |
-    | 6 | `img/bidang_7_penekun_6.png` | Small Area Estimation (SAE) |
-    | 7 | `img/bidang_7_penekun_7.png` | Spatial, GIS dan Geostatistika |
-    | 8 | `img/bidang_7_penekun_8.png` | Time Series dan Forecasting |
-    | 9 | `img/bidang_7_penekun_9.png` | Statistical Downscaling dan Iklim |
-    | 10 | `img/bidang_7_penekun_10.png` | Machine Learning |
-    | 11 | `img/bidang_7_penekun_11.png` | Data Mining |
-    | 12 | `img/bidang_7_penekun_12.png` | Clustering |
-    | 13 | `img/bidang_7_penekun_13.png` | Multivariat |
-    | 14 | `img/bidang_7_penekun_14.png` | Big Data dan Data Engineering |
-    | 15 | `img/bidang_7_penekun_15.png` | Data Visualization dan Dashboard |
-    | 16 | `img/bidang_7_penekun_16.png` | Text Analytics/NLP |
-    | 17 | `img/bidang_7_penekun_17.png` | Aktuaria, Asuransi dan Keuangan |
-    | 18 | `img/bidang_7_penekun_18.png` | Regularization (Lasso/Ridge) |
-    | 19 | `img/bidang_7_penekun_19.png` | Uji Hipotesis dan Seleksi Peubah |
-    | 20 | `img/bidang_7_penekun_20.png` | Bayesian |
-    | 21 | `img/bidang_7_penekun_21.png` | Survival Analysis |
-    | 22 | `img/bidang_7_penekun_22.png` | Extreme Value, Copula dan Distribusi |
-    | 23 | `img/bidang_7_penekun_23.png` | Outlier, Imputasi dan Robust |
-    | 24 | `img/bidang_7_penekun_24.png` | Rancangan Percobaan (DOE/Mixture) |
-    | 25 | `img/bidang_7_penekun_25.png` | Sampling dan Survei |
-    | 26 | `img/bidang_7_penekun_26.png` | Simulasi, Optimasi, dan Stokastik |
-    | 27 | `img/bidang_7_penekun_27.png` | Statitical Quality Control (SQC) |
-    | 28 | `img/bidang_7_penekun_28.png` | Chemometrics dan Bioinformatika |
-    | 29 | `img/bidang_7_penekun_29.png` | Validitas, Survei dan Psikometrika |
-
-</details>
+    | 1 | GLM dan Regresi | [Klik di sini](img/bidang_7_penekun_1.png) |
+    | 2 | Mixed/Multilevel Models | [Klik di sini](img/bidang_7_penekun_2.png) |
+    | 3 | Data Panel dan Ekonometrika | [Klik di sini](img/bidang_7_penekun_3.png) |
+    | 4 | Nonparametrik dan Spline | [Klik di sini](img/bidang_7_penekun_4.png) |
+    | 5 | SEM, PLS dan Path Analysis | [Klik di sini](img/bidang_7_penekun_5.png) |
+    | 6 | Small Area Estimation (SAE) | [Klik di sini](img/bidang_7_penekun_6.png) |
+    | 7 | Spatial, GIS dan Geostatistika | [Klik di sini](img/bidang_7_penekun_7.png) |
+    | 8 | Time Series dan Forecasting | [Klik di sini](img/bidang_7_penekun_8.png) |
+    | 9 | Statistical Downscaling dan Iklim | [Klik di sini](img/bidang_7_penekun_9.png) |
+    | 10 | Machine Learning | [Klik di sini](img/bidang_7_penekun_10.png) |
+    | 11 | Data Mining | [Klik di sini](img/bidang_7_penekun_11.png) |
+    | 12 | Clustering | [Klik di sini](img/bidang_7_penekun_12.png) |
+    | 13 | Multivariat | [Klik di sini](img/bidang_7_penekun_13.png) |
+    | 14 | Big Data dan Data Engineering | [Klik di sini](img/bidang_7_penekun_14.png) |
+    | 15 | Data Visualization dan Dashboard | [Klik di sini](img/bidang_7_penekun_15.png) |
+    | 16 | Text Analytics/NLP | [Klik di sini](img/bidang_7_penekun_16.png) |
+    | 17 | Aktuaria, Asuransi dan Keuangan | [Klik di sini](img/bidang_7_penekun_17.png) |
+    | 18 | Regularization (Lasso/Ridge) | [Klik di sini](img/bidang_7_penekun_18.png) |
+    | 19 | Uji Hipotesis dan Seleksi Peubah | [Klik di sini](img/bidang_7_penekun_19.png) |
+    | 20 | Bayesian | [Klik di sini](img/bidang_7_penekun_20.png) |
+    | 21 | Survival Analysis | [Klik di sini](img/bidang_7_penekun_21.png) |
+    | 22 | Extreme Value, Copula dan Distribusi | [Klik di sini](img/bidang_7_penekun_22.png) |
+    | 23 | Outlier, Imputasi dan Robust | [Klik di sini](img/bidang_7_penekun_23.png) |
+    | 24 | Rancangan Percobaan (DOE/Mixture) | [Klik di sini](img/bidang_7_penekun_24.png) |
+    | 25 | Sampling dan Survei | [Klik di sini](img/bidang_7_penekun_25.png) |
+    | 26 | Simulasi, Optimasi, dan Stokastik | [Klik di sini](img/bidang_7_penekun_26.png) |
+    | 27 | Statitical Quality Control (SQC) | [Klik di sini](img/bidang_7_penekun_27.png) |
+    | 28 | Chemometrics dan Bioinformatika | [Klik di sini](img/bidang_7_penekun_28.png) |
+    | 29 | Validitas, Survei dan Psikometrika | [Klik di sini](img/bidang_7_penekun_29.png) |
 
 ## ⚠️ Keterbatasan & Rekomendasi
 
