@@ -76,7 +76,7 @@ Metadata kepakaran metodologis dosen masih tersebar di profil Google Scholar, pr
   </details>
 
 
-* **Preferensi Top 1 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
+* **Preferensi Top 3 per dosen:** Dominasi **Machine Learning** (11 dosen), **GLM & Regresi** (11 dosen), dan **Time Series & Forecasting** (4 dosen). Dosen muda cenderung lebih spesialis, sedangkan dosen senior lebih generalis.
 
   | Top 3 Bidang Utama Dosen Statistika dan Sains Data IPB |
   | :---: |
