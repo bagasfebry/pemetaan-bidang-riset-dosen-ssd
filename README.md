@@ -1,6 +1,6 @@
 # Ekstraksi dan Pemetaan Bidang Metodologi Riset Dosen Statistika dan Sains Data IPB University Berbasis Web Scraping Google Scholar
 
-Repository ini berisi implementasi Mini Project mata kuliah **Pemrograman Statistika (STA2561)** — Program Studi Magister Statistika dan Sains Data, **IPB University** (2026). Proyek ini mengotomatisasi pengumpulan profil dan metadata publikasi Google Scholar dosen, melakukan deduplikasi dua tahap, memetakan judul publikasi ke bidang metodologi riset secara multi-label (berbantuan AI & regex), serta menyajikan visualisasi berbasis `ggplot2`.
+Repository ini berisi implementasi Mini Project mata kuliah **Pemrograman Statistika (STA2561)** — Program Studi Magister Statistika dan Sains Data, **IPB University** (2026). Proyek ini mengotomatisasi pengumpulan profil dan metadata publikasi Google Scholar dosen, melakukan deduplikasi dua tahap, memetakan judul publikasi ke bidang metodologi riset secara multi-label (dengan bantuan AI & regex), serta menyajikan visualisasi berbasis `ggplot2`.
 
 * **Repository:** https://github.com/bagasfebry/pemetaan-bidang-riset-dosen-ssd
 * **Sumber Direktori:** `https://stat.ipb.ac.id/faculty-member/` (30 dosen)
